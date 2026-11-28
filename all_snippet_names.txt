@@ -1,0 +1,145 @@
+# VS Code Snippet Prefixes — Complete List
+
+## 1. Game AI & Search
+game_minimax
+game_minimax_agent
+game_alpha_beta
+game_alpha_beta_agent
+game_tictactoe
+game_connect_four
+game_nim
+game_mancala
+
+## 2. CSP (Constraint Satisfaction Problems)
+csp_ortools_basic
+csp_graph_coloring
+csp_wardrobe_scheduler
+csp_sudoku
+csp_nqueens
+csp_ortools_variables
+csp_ortools_constraints
+csp_drone_pathfinding
+
+## 3. Machine Learning Models
+ml_logistic_regression
+ml_linear_regression
+ml_decision_tree
+ml_naive_bayes
+ml_svm_classifier
+ml_random_forest
+ml_knn_classifier
+
+## 4. Clustering
+cluster_kmeans
+cluster_kmeans_3d
+cluster_hierarchical
+cluster_dbscan
+
+## 5. Cross Validation
+cv_train_test_split
+cv_kfold
+cv_leave_one_out
+
+## 6. Metrics
+metric_roc_auc
+metric_confusion_matrix
+metric_classification_scores
+metric_regression_scores
+
+## 7. EDA (Exploratory Data Analysis)
+eda_complete_pipeline
+eda_missing_values
+eda_outlier_detection
+eda_visualization_suite
+
+## 8. Synthetic Data Generation
+synthetic_classification_data
+synthetic_clustering_data
+synthetic_regression_data
+synthetic_constrained_data
+
+## 9. Probability & Bayesian Models
+prob_bayes_theorem
+prob_bayesian_network
+prob_markov_chain
+prob_hidden_markov_model
+
+## 10. AI Theory Snippets
+theory_minimax
+theory_alpha_beta
+theory_csp
+theory_bayesian_network
+theory_kmeans
+theory_hidden_markov_model
+theory_logistic_regression
+theory_decision_tree
+theory_metric_accuracy
+theory_metric_precision
+theory_metric_recall
+theory_metric_f1
+theory_bayes_theorem
+theory_markov_chain
+theory_svm
+theory_naive_bayes
+theory_knn
+theory_linear_regression
+theory_random_forest
+
+## 11. Python Basics & Data Handling
+python_oop
+python_file_handling
+numpy_array_operations
+pandas_data_cleaning
+
+## 12. Theory & ML Lab Snippets
+Theory Linear Regression
+Theory Logistic Regression
+Theory Decision Tree
+Theory Random Forest
+Theory SVM
+Theory KMeans
+Theory Cross Validation
+Python Input Output
+Python Lists
+Python Dicts
+Python Sets
+Python Functions Basic
+Python Recursion
+Python OOP Complete
+Python File I/O
+Data Understanding
+Data Processing & Cleaning
+Encoding & Scaling
+Feature Identification
+Visualization Complete
+Classification Simple Model
+Classification Balanced Model
+Regression Simple Model
+Regression Balanced Model
+Model Comparison
+NumPy Complete Operations
+Pandas Complete Data Wrangling
+Feature Engineering Complete
+ML Classification Complete
+ML Regression Complete
+Clustering Complete
+CSP OR-Tools Complete
+Adversarial Search Complete
+Beam Search
+Eight Puzzle Hill Climbing
+Genetic Algorithm Knapsack
+Mancala Game AI
+
+## 13. AI Lab Metrics & Graphs (12 Added Snippets)
+regmetrics
+classmetrics
+rocauc
+heatmap
+scatterplot
+actualpred
+countplot
+confmatrix
+accbar
+silhouette
+kmeansplot
+silcalc
