@@ -1,0 +1,170 @@
+PYTHON VENV SETUP + PIP LIBRARIES FOR Mysnippets.txt
+====================================================
+
+These steps install the external Python libraries imported by the 118 snippets.
+Built-in Python modules (such as math, random, time, csv, json, copy, and heapq)
+do NOT need pip installation.
+
+EXTERNAL LIBRARIES NEEDED
+------------------------
+NumPy          -> numpy
+Pandas         -> pandas
+Matplotlib     -> matplotlib
+Seaborn       -> seaborn
+SciPy         -> scipy
+Scikit-learn  -> scikit-learn
+OR-Tools      -> ortools
+pgmpy         -> pgmpy
+
+STEP 1 — OPEN YOUR PROJECT FOLDER IN VS CODE
+--------------------------------------------
+1. Create/open a folder for your AI labs (example: AI_Labs).
+2. In VS Code, choose File > Open Folder and open that folder.
+3. Open the VS Code terminal: Terminal > New Terminal.
+
+STEP 2 — CHECK PYTHON IS INSTALLED
+-----------------------------------
+Run:
+
+python --version
+
+If that command isn't recognized, try:
+
+py --version
+
+If neither works, install Python 3 from python.org and make sure the installer option
+"Add Python to PATH" is enabled (Windows). Restart VS Code after installation.
+
+STEP 3 — CREATE A VIRTUAL ENVIRONMENT
+----------------------------------------
+WINDOWS (PowerShell terminal):
+
+python -m venv .venv
+
+If python isn't recognized but py works, use:
+py -m venv .venv
+
+WINDOWS (Command Prompt / cmd terminal):
+
+py -m venv .venv
+
+MACOS / LINUX:
+
+python3 -m venv .venv
+
+STEP 4 — ACTIVATE THE VIRTUAL ENVIRONMENT
+------------------------------------------
+WINDOWS (PowerShell):
+
+.\.venv\Scripts\Activate.ps1
+
+If PowerShell blocks activation due to script execution policy, you may use the
+Command Prompt method below instead, or for this current terminal session run:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+
+WINDOWS (Command Prompt / cmd):
+
+.venv\Scripts\activate.bat
+
+MACOS / LINUX (bash/zsh):
+
+source .venv/bin/activate
+
+When activated, your terminal prompt usually begins with (.venv).
+
+STEP 5 — INSTALL ALL REQUIRED LIBRARIES
+-----------------------------------------
+With the virtual environment activated, run this command:
+
+python -m pip install --upgrade pip
+python -m pip install numpy pandas matplotlib seaborn scipy scikit-learn ortools pgmpy
+
+Wait for installation to finish.
+
+STEP 6 — SELECT THE VIRTUAL ENVIRONMENT IN VS CODE
+----------------------------------------------------
+1. Press Ctrl+Shift+P.
+2. Type: Python: Select Interpreter
+3. Choose the interpreter inside your project's .venv folder.
+   It should be named similar to:
+   .venv\Scripts\python.exe (Windows)
+   .venv/bin/python (Mac/Linux)
+4. If needed, open a new VS Code terminal after selecting it.
+
+STEP 7 — TEST THAT LIBRARIES INSTALLED
+------------------------------------------
+Run this test in the activated terminal:
+
+python -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy; print('All libraries imported successfully!')"
+
+If it prints the success message without an error, the installation test passed.
+
+STEP 8 — RUN YOUR PYTHON FILE
+------------------------------
+1. Create a Python file, for example lab1.py.
+2. Make sure the .venv environment is activated in the terminal.
+3. Run:
+
+python lab1.py
+
+You can also use the VS Code Run Python File button after choosing the .venv interpreter.
+
+WHEN YOU RETURN TO THIS PROJECT LATER
+--------------------------------------
+Open the project folder in VS Code, then activate the existing virtual environment:
+
+Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+
+Windows cmd:
+.venv\Scripts\activate.bat
+
+Mac/Linux:
+source .venv/bin/activate
+
+You do NOT need to recreate the venv or reinstall the libraries each time.
+
+WHEN YOU ARE FINISHED WORKING
+-----------------------------
+Type:
+
+deactivate
+
+This exits the virtual environment for the current terminal.
+
+TROUBLESHOOTING
+----------------
+• If a module is missing, first confirm the .venv is activated and VS Code is using
+  the .venv interpreter. Then install the missing package using:
+  python -m pip install PACKAGE_NAME
+
+• Example:
+  python -m pip install scikit-learn
+
+• If pip installs packages but Python says ModuleNotFoundError, the packages may
+  have been installed into a different Python interpreter. Select the .venv interpreter
+  in VS Code and install again from the activated terminal.
+
+• For OR-Tools snippets, the pip package is named ortools.
+• For scikit-learn snippets, the pip package is named scikit-learn (import name sklearn).
+• Do not pip-install built-in modules such as math, random, time, csv, json, copy,
+  heapq, or typing.
+
+OPTIONAL — CREATE A REQUIREMENTS FILE
+---------------------------------------
+You can save these package names in a file named requirements.txt:
+
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+scikit-learn
+ortools
+pgmpy
+
+Then, inside the activated venv, install them all with:
+
+python -m pip install -r requirements.txt
