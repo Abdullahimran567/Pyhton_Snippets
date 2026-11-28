@@ -143,3 +143,17 @@ accbar
 silhouette
 kmeansplot
 silcalc
+
+
+## 14. Regression Evaluation Metric Graphs (New)
+graph_mae
+graph_mse
+graph_rmse
+graph_max_error
+graph_r2
+graph_regression_all
+
+## 15. Lab Task Complete Code (New)
+task_california_housing
+task_titanic_classification
+task_iris_kmeans
