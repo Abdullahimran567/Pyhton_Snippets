@@ -160,3 +160,10 @@ task_iris_kmeans
 
 ## 16. Plotting Functions & Metric Visualization
 plotting_functions_metrics
+
+## 17. Genetic Algorithm Lab Tasks
+genetic_algo_labfinal
+genetic_algo_task1
+genetic_algo_task2
+genetic_algo_task3
+genetic_algo_task4
