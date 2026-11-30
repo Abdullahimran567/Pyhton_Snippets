@@ -157,3 +157,6 @@ graph_regression_all
 task_california_housing
 task_titanic_classification
 task_iris_kmeans
+
+## 16. Plotting Functions & Metric Visualization
+plotting_functions_metrics
