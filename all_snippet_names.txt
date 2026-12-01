@@ -167,3 +167,4 @@ genetic_algo_task1
 genetic_algo_task2
 genetic_algo_task3
 genetic_algo_task4
+genetic_algo_duty_scheduling
