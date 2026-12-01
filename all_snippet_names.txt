@@ -19,6 +19,7 @@ csp_nqueens
 csp_ortools_variables
 csp_ortools_constraints
 csp_drone_pathfinding
+csp_info
 
 ## 3. Machine Learning Models
 ml_logistic_regression
