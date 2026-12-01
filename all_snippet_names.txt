@@ -169,3 +169,16 @@ genetic_algo_task2
 genetic_algo_task3
 genetic_algo_task4
 genetic_algo_duty_scheduling
+
+## 18. CSP Lab Tasks (4 Added)
+csp_lab_task1
+csp_lab_task2
+csp_lab_task3
+csp_lab_task4
+
+## 19. CSP Final Lab Task
+csp_labfinal
+
+## 20. CSP General and Backtracking Snippets (2 Added)
+csp_labfinal_general
+csp_backtracking_generic
