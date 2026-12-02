@@ -182,3 +182,9 @@ csp_labfinal
 ## 20. CSP General and Backtracking Snippets (2 Added)
 csp_labfinal_general
 csp_backtracking_generic
+
+## 21. Probability & Bayesian Lab Tasks
+prob_bayesian_task1
+prob_bayesian_task2
+prob_markov_task1
+prob_markov_task2

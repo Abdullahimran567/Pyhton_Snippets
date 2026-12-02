@@ -1,170 +1,346 @@
-PYTHON VENV SETUP + PIP LIBRARIES FOR Mysnippets.txt
-====================================================
+PYTHON VENV SETUP + PIP LIBRARIES FOR AI LAB SNIPPETS
+======================================================
 
-These steps install the external Python libraries imported by the 118 snippets.
-Built-in Python modules (such as math, random, time, csv, json, copy, and heapq)
-do NOT need pip installation.
+This guide sets up the external Python libraries used by the snippets,
+including pgmpy. It is written for Windows + VS Code and includes checks
+for the Windows DLL-blocking error seen with Pandas.
+
+IMPORTANT: A virtual environment and pip reinstall cannot override a Windows
+Application Control / AppLocker / Code Integrity policy. If Windows blocks a
+package DLL, follow the policy troubleshooting section below; do not disable
+security controls or try to bypass them.
 
 EXTERNAL LIBRARIES NEEDED
 ------------------------
 NumPy          -> numpy
 Pandas         -> pandas
 Matplotlib     -> matplotlib
-Seaborn       -> seaborn
-SciPy         -> scipy
-Scikit-learn  -> scikit-learn
-OR-Tools      -> ortools
-pgmpy         -> pgmpy
+Seaborn        -> seaborn
+SciPy          -> scipy
+Scikit-learn   -> scikit-learn
+OR-Tools       -> ortools
+pgmpy          -> pgmpy
+
+Built-in Python modules (math, random, time, csv, json, copy, heapq, etc.)
+do NOT need pip installation.
+
 
 STEP 1 — OPEN YOUR PROJECT FOLDER IN VS CODE
 --------------------------------------------
-1. Create/open a folder for your AI labs (example: AI_Labs).
-2. In VS Code, choose File > Open Folder and open that folder.
-3. Open the VS Code terminal: Terminal > New Terminal.
+1. Open your AI labs project folder in VS Code.
+2. Select Terminal > New Terminal.
+3. Make sure the terminal is using PowerShell or Command Prompt.
 
-STEP 2 — CHECK PYTHON IS INSTALLED
------------------------------------
-Run:
 
-python --version
+STEP 2 — CHECK WHICH PYTHON VERSIONS ARE INSTALLED
+--------------------------------------------------
+In the VS Code terminal, run:
 
-If that command isn't recognized, try:
+    py -0p
 
-py --version
+This lists installed Python versions and their paths.
 
-If neither works, install Python 3 from python.org and make sure the installer option
-"Add Python to PATH" is enabled (Windows). Restart VS Code after installation.
+RECOMMENDED:
+- Use 64-bit Python 3.11 for this setup if it is installed.
+- If Python 3.11 is not listed, install the 64-bit Python 3.11 release
+  from https://www.python.org/downloads/ .
+- During installation, enable the Python launcher option if offered.
+- Restart VS Code after installing Python.
 
-STEP 3 — CREATE A VIRTUAL ENVIRONMENT
-----------------------------------------
-WINDOWS (PowerShell terminal):
+Check the selected version:
 
-python -m venv .venv
+    py -3.11 --version
 
-If python isn't recognized but py works, use:
-py -m venv .venv
+If the command says that Python 3.11 cannot be found, install it first.
+Do not continue using an old virtual environment made with a different
+Python installation.
 
-WINDOWS (Command Prompt / cmd terminal):
 
-py -m venv .venv
+STEP 3 — CREATE A FRESH VIRTUAL ENVIRONMENT
+-------------------------------------------
+Open the project folder in the terminal, then run:
 
-MACOS / LINUX:
+    py -3.11 -m venv .venv311
 
-python3 -m venv .venv
+This creates a clean environment named .venv311. It does not delete your
+existing .venv.
+
+If you are specifically required to use another installed Python version,
+replace -3.11 with that version, but use the same version consistently
+when creating and selecting the environment.
+
 
 STEP 4 — ACTIVATE THE VIRTUAL ENVIRONMENT
 ------------------------------------------
-WINDOWS (PowerShell):
+WINDOWS POWERSHELL:
 
-.\.venv\Scripts\Activate.ps1
+    .\.venv311\Scripts\Activate.ps1
 
-If PowerShell blocks activation due to script execution policy, you may use the
-Command Prompt method below instead, or for this current terminal session run:
+WINDOWS COMMAND PROMPT (cmd):
 
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
+    .venv311\Scripts\activate.bat
 
-WINDOWS (Command Prompt / cmd):
+If PowerShell refuses to run the activation script, use Command Prompt
+instead. You can also run Python directly without activation, using:
 
-.venv\Scripts\activate.bat
+    .\.venv311\Scripts\python.exe --version
 
-MACOS / LINUX (bash/zsh):
+Do not change system-wide execution or security policies just to activate
+the environment.
 
-source .venv/bin/activate
+When activated, the terminal prompt should begin with (.venv311).
 
-When activated, your terminal prompt usually begins with (.venv).
 
-STEP 5 — INSTALL ALL REQUIRED LIBRARIES
------------------------------------------
-With the virtual environment activated, run this command:
+STEP 5 — INSTALL THE LIBRARIES
+------------------------------
+With .venv311 activated, run:
 
-python -m pip install --upgrade pip
-python -m pip install numpy pandas matplotlib seaborn scipy scikit-learn ortools pgmpy
+    python -m pip install --upgrade pip
+    python -m pip install numpy pandas matplotlib seaborn scipy scikit-learn ortools pgmpy
 
-Wait for installation to finish.
+Wait for installation to finish. Keep the terminal open and note any errors.
 
-STEP 6 — SELECT THE VIRTUAL ENVIRONMENT IN VS CODE
-----------------------------------------------------
+
+STEP 6 — TEST THE PACKAGES ONE AT A TIME
+----------------------------------------
+Run these commands in the activated terminal:
+
+    python -c "import numpy; print('NumPy OK', numpy.__version__)"
+
+    python -c "import pandas; print('Pandas OK', pandas.__version__)"
+
+    python -c "from pgmpy.models import DiscreteBayesianNetwork; print('pgmpy OK')"
+
+Then test all the libraries:
+
+    python -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy; print('All libraries imported successfully!')"
+
+The last command should print the success message without an error.
+
+
+STEP 7 — SELECT THIS ENVIRONMENT IN VS CODE
+-------------------------------------------
 1. Press Ctrl+Shift+P.
-2. Type: Python: Select Interpreter
-3. Choose the interpreter inside your project's .venv folder.
-   It should be named similar to:
-   .venv\Scripts\python.exe (Windows)
-   .venv/bin/python (Mac/Linux)
-4. If needed, open a new VS Code terminal after selecting it.
+2. Search for: Python: Select Interpreter
+3. Select the interpreter inside your project folder:
+       .venv311\Scripts\python.exe
+4. Open a NEW terminal in VS Code.
+5. Confirm that the correct interpreter is being used:
 
-STEP 7 — TEST THAT LIBRARIES INSTALLED
-------------------------------------------
-Run this test in the activated terminal:
+       python --version
+       python -c "import sys; print(sys.executable)"
 
-python -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy; print('All libraries imported successfully!')"
+The printed path should end with:
+       .venv311\Scripts\python.exe
 
-If it prints the success message without an error, the installation test passed.
 
 STEP 8 — RUN YOUR PYTHON FILE
-------------------------------
-1. Create a Python file, for example lab1.py.
-2. Make sure the .venv environment is activated in the terminal.
-3. Run:
+-----------------------------
+For example:
 
-python lab1.py
+    python first.py
 
-You can also use the VS Code Run Python File button after choosing the .venv interpreter.
+You can also use the VS Code "Run Python File" button after selecting
+the .venv311 interpreter.
+
 
 WHEN YOU RETURN TO THIS PROJECT LATER
---------------------------------------
-Open the project folder in VS Code, then activate the existing virtual environment:
+-------------------------------------
+Open the project folder in VS Code and activate the existing environment:
 
-Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
+PowerShell:
+    .\.venv311\Scripts\Activate.ps1
 
-Windows cmd:
-.venv\Scripts\activate.bat
+Command Prompt:
+    .venv311\Scripts\activate.bat
 
-Mac/Linux:
-source .venv/bin/activate
+You do NOT need to recreate the environment or reinstall packages each time.
 
-You do NOT need to recreate the venv or reinstall the libraries each time.
 
-WHEN YOU ARE FINISHED WORKING
------------------------------
-Type:
+WHEN YOU ARE FINISHED
+---------------------
+Run:
 
-deactivate
+    deactivate
 
-This exits the virtual environment for the current terminal.
 
 TROUBLESHOOTING
-----------------
-• If a module is missing, first confirm the .venv is activated and VS Code is using
-  the .venv interpreter. Then install the missing package using:
-  python -m pip install PACKAGE_NAME
+---------------
 
-• Example:
-  python -m pip install scikit-learn
+1. ModuleNotFoundError
+   Confirm VS Code is using .venv311\Scripts\python.exe. Then install the
+   missing package into that environment:
 
-• If pip installs packages but Python says ModuleNotFoundError, the packages may
-  have been installed into a different Python interpreter. Select the .venv interpreter
-  in VS Code and install again from the activated terminal.
+       python -m pip install PACKAGE_NAME
 
-• For OR-Tools snippets, the pip package is named ortools.
-• For scikit-learn snippets, the pip package is named scikit-learn (import name sklearn).
-• Do not pip-install built-in modules such as math, random, time, csv, json, copy,
-  heapq, or typing.
+2. Packages installed but imports fail
+   The packages may have been installed into a different Python interpreter.
+   Check:
 
-OPTIONAL — CREATE A REQUIREMENTS FILE
----------------------------------------
-You can save these package names in a file named requirements.txt:
+       python -c "import sys; print(sys.executable)"
+       python -m pip --version
 
-numpy
-pandas
-matplotlib
-seaborn
-scipy
-scikit-learn
-ortools
-pgmpy
+   Both paths should point inside .venv311.
 
-Then, inside the activated venv, install them all with:
+3. Pandas error mentioning _cyutility, interval, or a DLL
+   First test Pandas by itself:
 
-python -m pip install -r requirements.txt
+       python -c "import pandas; print(pandas.__version__)"
+
+   If it reports an ordinary package installation error, you can try
+   reinstalling Pandas in this environment:
+
+       python -m pip install --force-reinstall --no-cache-dir pandas
+
+   Then test it again.
+
+4. IMPORTANT — "An Application Control policy has blocked this file"
+   Example:
+       ImportError: DLL load failed ... An Application Control policy
+       has blocked this file.
+
+   This message indicates Windows security policy is blocking a compiled
+   package file. It is NOT a syntax error in your Python program.
+
+   Reinstalling Pandas, changing the CPD code, or creating another venv
+   may not fix a policy block.
+
+   Recommended actions:
+   - Check Windows Event Viewer > Applications and Services Logs >
+     Microsoft > Windows > CodeIntegrity > Operational for a matching
+     event and the name of the blocked DLL.
+   - If this is a school, university, or managed computer, contact the
+     administrator/IT support and ask them to review the block and approve
+     the required, trusted Python package files if appropriate.
+   - Do not disable Windows security, turn off Application Control, or
+     download individual DLL files from unofficial websites.
+   - If permitted by your exam rules, use an approved lab computer or
+     Google Colab (https://colab.research.google.com/) as a temporary
+     alternative. In a Colab notebook, install pgmpy with:
+
+         %pip install pgmpy
+
+     Then run your notebook code. Internet access and external services
+     may be restricted during an exam, so check the exam rules beforehand.
+
+5. OR-Tools package name
+   Install with: python -m pip install ortools
+
+6. Scikit-learn package name
+   Install with: python -m pip install scikit-learn
+   Its import name is sklearn.
+
+7. Do not pip-install built-in modules such as math, random, time, csv,
+   json, copy, heapq, or typing.
+
+
+OPTIONAL — CREATE requirements.txt
+----------------------------------
+Create a file named requirements.txt containing:
+
+    numpy
+    pandas
+    matplotlib
+    seaborn
+    scipy
+    scikit-learn
+    ortools
+    pgmpy
+
+Then install them inside the activated environment with:
+
+    python -m pip install -r requirements.txt
+
+
+QUICK EXAM-DAY CHECK
+--------------------
+Before the exam, run:
+
+    python -c "import pandas; from pgmpy.models import DiscreteBayesianNetwork; from pgmpy.factors.discrete import TabularCPD; from pgmpy.inference import VariableElimination; print('PGMPY READY')"
+
+If it prints PGMPY READY, the required pgmpy imports are working in the
+currently selected Python environment.
+
+
+FINAL FALLBACK STEPS — IF THE INSTALLATION STILL FAILS
+======================================================
+
+If NumPy imports but Pandas or pgmpy still fails, and the error says:
+
+    ImportError: DLL load failed ...
+    An Application Control policy has blocked this file.
+
+Do not keep uninstalling and reinstalling the same packages. This message
+indicates that Windows security policy is blocking a compiled package file.
+A fresh virtual environment may not solve a machine-wide policy restriction.
+
+STEP A — RUN TWO OPTIONAL DIAGNOSTIC TESTS
+------------------------------------------
+With your project environment activated, run these separately:
+
+    python -c "import scipy; print('SCIPY WORKING', scipy.__version__)"
+
+    python -c "import matplotlib; print('MATPLOTLIB WORKING', matplotlib.__version__)"
+
+These tests help show whether other installed scientific Python packages
+can import. They do not, by themselves, identify or fix the Windows block.
+
+STEP B — USE GOOGLE COLAB AS A TEMPORARY BACKUP, IF EXAM RULES ALLOW
+--------------------------------------------------------------------
+1. Open https://colab.research.google.com/
+2. Create a new notebook.
+3. In the first cell, run:
+
+       %pip install pgmpy
+
+4. After installation finishes, run your Bayesian Network code in a new cell.
+
+Before relying on Colab, confirm that your exam permits online notebooks
+and that internet access will be available during the exam.
+
+STEP C — ASK THE COMPUTER ADMINISTRATOR TO REVIEW THE WINDOWS BLOCK
+--------------------------------------------------------------------
+If the same Application Control message appears after a clean install:
+
+1. Press Win + R.
+2. Enter:
+
+       eventvwr.msc
+
+3. Open:
+
+       Applications and Services Logs
+       > Microsoft
+       > Windows
+       > CodeIntegrity
+       > Operational
+
+4. Find the event recorded at the time the Python import failed.
+5. Note the blocked file/DLL name and share the event details with your
+   school's/university's IT administrator.
+
+Ask the administrator to determine why the trusted Python package file
+was blocked and whether it can be approved under the organization's
+security policy.
+
+Do NOT disable Windows security, bypass Application Control, or download
+individual DLL files from unofficial websites.
+
+STEP D — FINAL LOCAL PGMPY TEST
+-------------------------------
+After the administrator resolves the block, activate the intended
+virtual environment and run:
+
+    python -c "import numpy, pandas; from pgmpy.models import DiscreteBayesianNetwork; from pgmpy.factors.discrete import TabularCPD; from pgmpy.inference import VariableElimination; print('PGMPY READY')"
+
+If it prints:
+
+    PGMPY READY
+
+then the required imports are working in that environment.
+
+EXAM-DAY BACKUP REMINDER
+------------------------
+If the local Windows environment remains blocked, use an approved lab
+computer or Google Colab only if your exam rules permit it. Test the
+chosen environment before exam day rather than waiting until the exam.
