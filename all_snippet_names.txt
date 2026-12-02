@@ -188,3 +188,7 @@ prob_bayesian_task1
 prob_bayesian_task2
 prob_markov_task1
 prob_markov_task2
+
+
+## 22. Machine Learning Lab Final Task
+ml_labfinal_task
