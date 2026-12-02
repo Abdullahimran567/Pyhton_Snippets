@@ -1,533 +1,187 @@
-PYTHON + VS CODE SETUP GUIDE FOR AI LAB SNIPPETS (WINDOWS)
-============================================================
+QUICK SETUP + FIX: PYTHON VENV, PANDAS BLOCKED BY WINDOWS (SMART APP CONTROL)
+==============================================================================
 
-Purpose
--------
-This guide sets up a dedicated Python environment for the libraries used by
-the current AI lab snippets, selects it in VS Code, verifies every required
-import, and explains what to do when Windows displays a security warning.
+Your error:
+  ImportError: DLL load failed while importing ccalendar:
+  An Application Control policy has blocked this file.
 
-IMPORTANT SECURITY NOTE
------------------------
-A successful pip installation does NOT guarantee Windows will allow every
-compiled DLL to load. A virtual environment cannot override Windows Defender
-Application Control, AppLocker, Code Integrity, or an administrator policy.
+Meaning: Windows (Smart App Control) is blocking a compiled pandas file.
+It is not a Python or VS Code problem.
 
-Do not disable Windows security, bypass Application Control, use unofficial
-DLL downloads, or click "Run anyway" on an alert you do not understand.
-If Windows blocks a trusted package file, identify the exact alert and ask
-your IT administrator to review it.
 
-1. CHECK PYTHON
----------------
-Open your AI lab project folder in VS Code:
-  File > Open Folder...
+STEP 1. CREATE THE VENV (Python 3.11 recommended)
+-------------------------------------------------
+Open the project folder in VS Code, open a terminal, then run:
 
-Open:
-  Terminal > New Terminal
-
-In PowerShell or Command Prompt, run:
   py -0p
-
-Recommended interpreter for this setup:
-  64-bit Python 3.11
-
-Check it:
-  py -3.11 --version
-
-If Python 3.11 is not installed, install the 64-bit release from:
-  https://www.python.org/downloads/
-
-During installation, enable the Python Launcher option if offered. Restart
-VS Code after installing Python.
-
-2. CREATE A CLEAN PROJECT VIRTUAL ENVIRONMENT
----------------------------------------------
-Make sure the terminal's current directory is your project folder.
-
-Run:
   py -3.11 -m venv .venv
 
-This creates an isolated environment in the project. It does not uninstall
-or modify other Python installations.
+If Python 3.11 is not installed, get the 64-bit version from python.org.
+If you already have a .venv, delete it first or use a new name (.venv311).
 
-If you already have a .venv made with another Python version, do not assume
-it uses Python 3.11. Create a fresh environment with a new name, such as
-.venv311, or remove the old environment only after confirming you no longer
-need it.
 
-3. ACTIVATE THE ENVIRONMENT
----------------------------
+STEP 2. ACTIVATE IT
+-------------------
+Command Prompt (no policy changes needed):
+  .venv\Scripts\activate.bat
+
 PowerShell:
   .\.venv\Scripts\Activate.ps1
 
-Command Prompt (cmd):
-  .venv\Scripts\activate.bat
+You should see (.venv) in the prompt.
 
-If PowerShell refuses to run the activation script, use Command Prompt.
-You can also run the environment's Python directly without activation:
-  .\.venv\Scripts\python.exe --version
 
-Do NOT change system-wide PowerShell execution policy just to activate venv.
-
-After activation, the terminal prompt should show:
-  (.venv)
-
-Confirm the interpreter:
-  python -c "import sys; print(sys.executable)"
-
-The path should end in:
-  .venv\Scripts\python.exe
-
-4. INSTALL ALL THIRD-PARTY LIBRARIES USED BY THE SNIPPETS
----------------------------------------------------------
-First upgrade pip in this environment:
+STEP 3. INSTALL PACKAGES
+------------------------
   python -m pip install --upgrade pip
-
-Then install the full package set:
   python -m pip install numpy pandas matplotlib seaborn scipy scikit-learn ortools pgmpy python-chess
 
-IMPORTANT PACKAGE NAME / IMPORT NAME DIFFERENCES
-------------------------------------------------
-Install name          Import name
-------------          -----------
-scikit-learn          sklearn
-python-chess          chess
-OR-Tools              ortools
-Matplotlib            matplotlib
-pgmpy                 pgmpy
 
-The chess snippet imports "chess", so "python-chess" must be installed.
-The mpl_toolkits package used by 3D plotting is included with Matplotlib;
-do not install it separately.
-
-Built-in Python modules do NOT need pip installation. Examples:
-math, random, time, csv, json, copy, heapq, typing, collections, itertools.
-
-5. VERIFY THE INSTALLATION
---------------------------
-Run these commands in the same terminal, after activation:
-
-  python -m pip --version
-  python -m pip check
-
-Then test all third-party imports in one command:
-  python -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy, chess; from mpl_toolkits.mplot3d import Axes3D; print('ALL AI LAB LIBRARIES READY')"
-
-Expected final output:
-  ALL AI LAB LIBRARIES READY
-
-If the command fails, note the FIRST error and the complete package/module
-name shown. Do not keep reinstalling everything repeatedly.
-
-You can check installed packages with:
-  python -m pip list
-
-6. CONFIGURE VS CODE TO USE THIS EXACT ENVIRONMENT
---------------------------------------------------
-Install these VS Code extensions from the official Extensions view:
-  - Python (Microsoft)
-  - Pylance (Microsoft)
-
-Then:
-  1. Press Ctrl+Shift+P.
-  2. Select "Python: Select Interpreter".
-  3. Choose the interpreter inside this project:
-       .venv\\Scripts\\python.exe
-  4. Close existing terminals and open a NEW terminal.
-  5. Run:
-
-       python -c "import sys; print(sys.executable)"
-       python -m pip --version
-
-Both paths must point inside this project's .venv folder.
-
-If VS Code does not list it, choose "Enter interpreter path" and browse to:
-  <project folder>\\.venv\\Scripts\\python.exe
-
-Run files using the VS Code "Run Python File" command/button, after confirming
-the selected interpreter. Avoid running a different Python executable from
-another terminal or from an old shortcut.
-
-7. OPTIONAL: SAVE THE DEPENDENCIES IN requirements.txt
------------------------------------------------------
-Create a file named requirements.txt in the project folder with:
-
-  numpy
-  pandas
-  matplotlib
-  seaborn
-  scipy
-  scikit-learn
-  ortools
-  pgmpy
-  python-chess
-
-Install from it in the activated environment:
-  python -m pip install -r requirements.txt
-
-This makes setup repeatable on another approved computer. It does not bypass
-Windows security policy.
-
-8. RUN A TASK
--------------
-With the correct environment selected and activated, run a task, for example:
-  python T1.py
-  python "T2(1).py"
-  python "T3(1).py"
-  python "T4(1).py"
-
-If a task file has a different name, use its actual filename.
-
-9. WHEN YOU OPEN THE PROJECT NEXT TIME
---------------------------------------
-Open the same project folder in VS Code.
-
-Activate the existing environment:
-  PowerShell:  .\\.venv\\Scripts\\Activate.ps1
-  Command Prompt: .venv\\Scripts\\activate.bat
-
-Select .venv\\Scripts\\python.exe in VS Code if needed.
-
-You do NOT need to recreate the environment or reinstall packages each time.
-To leave the environment:
-  deactivate
-
-10. TROUBLESHOOTING
--------------------
-
-A. ModuleNotFoundError: No module named '...'
-   - Confirm VS Code is using .venv\\Scripts\\python.exe.
-   - Activate .venv.
-   - Install the missing distribution into that environment:
-       python -m pip install PACKAGE_NAME
-   - Remember:
-       import chess  -> pip install python-chess
-       import sklearn -> pip install scikit-learn
-
-B. Packages appear installed but imports fail
-   Run:
-       python -c "import sys; print(sys.executable)"
-       python -m pip --version
-       python -m pip check
-   Both Python and pip must refer to the same .venv folder.
-
-C. Pandas / NumPy / SciPy error mentioning DLL load failed
-   - Test the failing import by itself.
-   - Check that Python is 64-bit:
-       python -c "import struct; print(struct.calcsize('P') * 8)"
-   - Check versions:
-       python --version
-       python -m pip show numpy pandas scipy
-   - If it is an ordinary broken package installation (not a security-policy
-     block), reinstall only the affected package inside this venv, for example:
-       python -m pip install --force-reinstall --no-cache-dir pandas
-   - Run the import test again.
-
-D. Windows says "An Application Control policy has blocked this file"
-   This is not a Python syntax error and is not proof that the package is
-   malicious. It means Windows policy blocked a file, often a compiled DLL.
-
-   1. Record the exact warning text, time, and blocked file path/name.
-   2. Open Event Viewer:
-        Win + R
-        eventvwr.msc
-   3. Browse to:
-        Applications and Services Logs
-        > Microsoft
-        > Windows
-        > CodeIntegrity
-        > Operational
-   4. Find the event at the time of the failed Python import. Also check
-      Windows Defender / AppLocker logs if the warning names those products.
-   5. Give the event details and blocked DLL name to your university/school
-      IT administrator. Ask them to verify the file's publisher/signature
-      and determine whether it can be approved under the organization's
-      policy.
-
-   Do NOT turn off Defender, SmartScreen, Application Control, AppLocker,
-   antivirus, or other security features. Do NOT download replacement DLLs
-   from unofficial websites. Recreating a venv or reinstalling the package
-   will not override a machine-wide policy.
-
-E. Windows says "Windows protected your PC" / Microsoft Defender detected a threat
-   These are different alerts from a Python ModuleNotFoundError. Do not select
-   "Run anyway" or restore/quarantine a file until you know exactly what was
-   flagged. Check Windows Security > Protection history and share the
-   detection name and affected file with IT or the software publisher.
-   If you provide the exact warning text or a screenshot, it can be classified
-   more accurately.
-
-F. PowerShell says scripts are disabled
-   Use Command Prompt activation instead:
-       .venv\\Scripts\\activate.bat
-   Or run the interpreter directly:
-       .\\.venv\\Scripts\\python.exe your_script.py
-   Do not weaken system-wide execution policy just for venv activation.
-
-11. QUICK PRE-EXAM CHECK
-------------------------
-Run this from the project terminal:
-  python -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy, chess; from pgmpy.models import DiscreteBayesianNetwork; from pgmpy.factors.discrete import TabularCPD; from pgmpy.inference import VariableElimination; print('AI LAB ENVIRONMENT READY')"
-
-If it prints:
-  AI LAB ENVIRONMENT READY
-
-then these imports work in the currently selected environment. This test does
-not guarantee Windows will permit every other executable or file to run later.
-
-If Windows still blocks a package DLL, use an approved university lab machine
-or an allowed hosted environment (for example Google Colab) only if your
-course/exam rules permit it. Test that environment before exam day.
-
-END OF GUIDE
-============
-
-
-12. WINDOWS SECURITY BLOCKS — SAFE, TARGETED RESOLUTION
-------------------------------------------------------
-This section is for cases where Windows blocks a Python package DLL or
-executable. It is NOT a guide to turning off Windows security.
-
-IMPORTANT:
-Do not globally disable Microsoft Defender, SmartScreen, AppLocker,
-Windows Defender Application Control (WDAC), Code Integrity, antivirus,
-or other security features. Do not use registry edits, policy changes,
-PowerShell bypass commands, or "Run anyway" to get around an unexplained
-warning. These protections may be managed by your school or organization.
-
-A. FIRST IDENTIFY WHICH SECURITY FEATURE BLOCKED THE FILE
-   1. Record the exact warning text and take a screenshot.
-   2. Record the time of the warning and the full path/name of the blocked file.
-   3. If it is a Microsoft Defender detection, open:
-        Windows Security > Virus & threat protection > Protection history
-      Record the detection name and affected file. Do not restore or allow
-      the file until the detection has been reviewed.
-   4. If the warning says an Application Control policy blocked the file,
-      open Event Viewer (eventvwr.msc) and check:
-        Applications and Services Logs
-        > Microsoft
-        > Windows
-        > CodeIntegrity
-        > Operational
-      Find the event matching the time of the failure. Record the blocked
-      DLL/file and event details.
-   5. If the alert names AppLocker, ask IT to review the corresponding
-      AppLocker event logs.
-
-B. VERIFY THE PACKAGE AND FILE BEFORE REQUESTING AN EXCEPTION
-   1. Confirm the package came from the official Python Package Index using
-      pip, or another source explicitly approved by your institution.
-   2. Confirm the selected Python executable and pip belong to your project
-      virtual environment:
-        python -c "import sys; print(sys.executable)"
-        python -m pip --version
-   3. Record the package name and installed version:
-        python -m pip show PACKAGE_NAME
-   4. Do not download a replacement DLL from a DLL-download website.
-   5. Do not assume a file is safe merely because pip installed it. Have
-      the security alert and file identity reviewed.
-
-C. IF THIS IS A SCHOOL / UNIVERSITY / MANAGED COMPUTER
-   1. Send IT the screenshot, event details, blocked file path, Python
-      version, package name/version, and the fact that the file is part of
-      the project's .venv.
-   2. Ask IT to verify the file's signature, publisher, origin, and hash
-      using their approved process.
-   3. If they confirm it is legitimate and required, ask them whether a
-      narrowly scoped, administrator-managed allow rule is permitted by
-      institutional policy.
-   4. Let the administrator create and manage any approved exception.
-      Do not attempt to create the rule yourself or weaken the policy.
-
-D. IF THIS IS YOUR OWN PERSONAL COMPUTER
-   1. Review the exact detection in Windows Security and follow Microsoft's
-      recommended remediation or submit a suspected false positive for
-      review through the official Microsoft Security portal.
-   2. Install Python and packages from official sources, preferably in a
-      clean virtual environment.
-   3. Keep real-time protection and reputation-based protection enabled.
-   4. If an organizational Application Control policy is applied to the
-      device, contact the organization that manages it; local pip commands
-      cannot override that policy.
-
-E. TEMPORARY ALTERNATIVES
-   If the file is confirmed blocked by a policy you cannot administer, use
-   an institution-approved lab computer or an approved hosted notebook
-   (such as Google Colab) only if your course and exam rules allow it.
-   Do not upload confidential coursework or personal data to an online
-   service unless your institution permits it.
-
-F. WHAT TO SEND FOR FURTHER DIAGNOSIS
-   Provide:
-     - A screenshot or exact text of the Windows warning
-     - The blocked file name/path (if shown)
-     - The Python version (python --version)
-     - The package import that triggers the warning
-     - Whether this is a personal or university-managed computer
-
-   With those details, the specific cause can be identified without
-   disabling protection for the whole computer.
-
-END OF SECURITY TROUBLESHOOTING ADDITION
-----------------------------------------
-
-
-13. OPTIONAL — INSTALL THE SAME LIBRARIES GLOBALLY (OUTSIDE A VENV)
--------------------------------------------------------------------
-You asked to have packages available both globally and inside a project
-virtual environment. These are two separate installations:
-
-  GLOBAL Python: packages are installed into the selected base Python
-                 interpreter and can be used by scripts outside a venv.
-  PROJECT .venv: packages are isolated to this project and are used when
-                 the project interpreter is selected in VS Code.
-
-Installing globally does NOT install packages into .venv, and installing
-inside .venv does NOT install them globally. You may need the disk space
-for both copies.
-
-A. CLOSE OR DEACTIVATE THE VIRTUAL ENVIRONMENT
-   If your terminal prompt shows (.venv), run:
-     deactivate
-
-   Open a new terminal if you are unsure whether the environment is active.
-
-B. CHECK THE BASE PYTHON INTERPRETER
-   Run:
-     py -3.11 --version
-     py -3.11 -c "import sys; print(sys.executable)"
-
-   The executable path should be the base Python 3.11 installation and
-   should NOT contain this project's .venv folder.
-
-C. INSTALL PACKAGES GLOBALLY FOR THAT PYTHON 3.11
-   Run:
-     py -3.11 -m pip install --upgrade pip
-     py -3.11 -m pip install numpy pandas matplotlib seaborn scipy scikit-learn ortools pgmpy python-chess
-
-   On a standard Windows Python installation, this installs into the
-   selected base interpreter's site-packages. Do not add --user unless
-   you specifically want a per-user install and understand which interpreter
-   will see those packages. Do not run as Administrator unless your
-   organization's installation policy specifically requires it.
-
-D. VERIFY THE GLOBAL INSTALLATION
-   Run:
-     py -3.11 -m pip --version
-     py -3.11 -m pip check
-     py -3.11 -c "import sys; print(sys.executable)"
-     py -3.11 -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy, chess; from mpl_toolkits.mplot3d import Axes3D; print('GLOBAL AI LAB LIBRARIES READY')"
-
-   The pip path and Python executable should refer to the base Python
-   installation, not the project's .venv.
-
-E. USING GLOBAL PYTHON IN VS CODE
-   If you want a particular folder to use the global interpreter:
-     1. Open that folder in VS Code.
-     2. Press Ctrl+Shift+P.
-     3. Select "Python: Select Interpreter".
-     4. Choose the base Python 3.11 interpreter, not .venv.
-     5. Open a NEW terminal and verify:
-          python -c "import sys; print(sys.executable)"
-          python -m pip --version
-
-   For this AI lab project, the recommended choice remains the project
-   .venv interpreter for reproducibility and isolation. You can switch
-   interpreters when you deliberately want to use the global installation.
-
-F. IMPORTANT — GLOBAL INSTALLATION DOES NOT FIX WINDOWS SECURITY BLOCKS
-   A global install may still be blocked by Defender, SmartScreen, AppLocker,
-   WDAC, or Code Integrity. It is not a safe workaround for a policy block.
-   If Windows blocks a DLL, follow Section 12 and have the specific file
-   reviewed by the device administrator or Microsoft as appropriate.
-   Do not disable security protections or add broad exclusions.
-
-G. GLOBAL INSTALLATION QUICK TEST
-   Run:
-     py -3.11 -c "from pgmpy.models import DiscreteBayesianNetwork; import chess, ortools, sklearn; print('GLOBAL ENVIRONMENT READY')"
-
-   This confirms those imports work in the base Python 3.11 interpreter.
-   Also run the full import test in Section 5 for the complete package set.
-
-END OF GLOBAL INSTALLATION SECTION
-----------------------------------
-
-
-14. FINAL QUICK COMMANDS — USE YOUR CURRENT DEFAULT PYTHON VERSION
-------------------------------------------------------------------
-These commands do NOT hard-code Python 3.11. They use the Python version
-selected by your Windows Python Launcher (py) or the Python command currently
-resolved in your terminal.
-
-IMPORTANT:
-- "py" selects the launcher's default Python installation.
-- "python" runs the interpreter currently selected by PATH / the active
-  virtual environment.
-- Check the executable path before installing so packages go into the
-  interpreter you actually intend to use.
-
-A. CHECK THE CURRENT DEFAULT PYTHON VERSION
-   Run:
-     py --version
-     py -c "import sys; print(sys.executable)"
-     py -m pip --version
-
-B. INSTALL PACKAGES GLOBALLY INTO THE PY LAUNCHER'S DEFAULT PYTHON
-   First deactivate any active virtual environment:
-     deactivate
-
-   Then run:
-     py -m pip install --upgrade pip
-     py -m pip install numpy pandas matplotlib seaborn scipy scikit-learn ortools pgmpy python-chess
-     py -m pip check
-
-   Verify:
-     py -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy, chess; from mpl_toolkits.mplot3d import Axes3D; print('GLOBAL LIBRARIES READY')"
-
-C. INSTALL PACKAGES INTO THE PYTHON CURRENTLY SELECTED IN THIS TERMINAL
-   Run:
-     python --version
+STEP 4. TEST
+------------
+  python -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy, chess; print('READY')"
+
+If it prints READY, skip to Step 6.
+If you get "Application Control policy has blocked this file", go to Step 5.
+
+
+STEP 5. FIX THE BLOCK (try in this order)
+-----------------------------------------
+5a. Unblock the venv files:
+      Get-ChildItem -Recurse .\.venv | Unblock-File
+    (run in PowerShell, then repeat the test from Step 4)
+
+5b. Try an older pandas (new releases may lack reputation):
+      python -m pip uninstall pandas -y
+      python -m pip install "pandas<3"
+    If pip says no compatible version, you are on a very new Python.
+    Use Python 3.11 (Step 1).
+
+5c. Check Smart App Control:
+      Windows Security > App & browser control > Smart App Control settings
+
+    PERSONAL computer:
+      Setting it to Off fixes the block, but it cannot be turned back on
+      without reinstalling Windows. Only do this if you accept that.
+
+    UNIVERSITY / WORK computer:
+      Do not change it. The policy is managed by your admin. Send IT:
+        - the error text
+        - the blocked file name (Event Viewer > Applications and Services
+          Logs > Microsoft > Windows > CodeIntegrity > Operational)
+        - python --version
+      and ask them to allow it.
+
+5d. No-change alternative: Google Colab (colab.research.google.com).
+    pandas is preinstalled and nothing is blocked. Use it only if your
+    course/exam rules allow it.
+
+
+STEP 6. MAKE VS CODE USE THE VENV
+---------------------------------
+1. Ctrl+Shift+P > Python: Select Interpreter > .venv\Scripts\python.exe
+2. Close old terminals, open a new one.
+3. Verify:
      python -c "import sys; print(sys.executable)"
-     python -m pip --version
-     python -m pip install --upgrade pip
-     python -m pip install numpy pandas matplotlib seaborn scipy scikit-learn ortools pgmpy python-chess
-     python -m pip check
+   The path must end in .venv\Scripts\python.exe
 
-   Verify:
-     python -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy, chess; from mpl_toolkits.mplot3d import Axes3D; print('SELECTED PYTHON LIBRARIES READY')"
 
-D. CREATE A VIRTUAL ENVIRONMENT USING THE CURRENT DEFAULT PYTHON
-   From the project folder, run:
-     py -m venv .venv
+STEP 7. CODE RUNNER PLAY BUTTON (optional)
+------------------------------------------
+Add to .vscode\settings.json:
 
-   Activate it:
-     PowerShell: .\\.venv\\Scripts\\Activate.ps1
-     Command Prompt: .venv\\Scripts\\activate.bat
+  {
+    "code-runner.executorMap": {
+      "python": "\"$workspaceRoot\\.venv\\Scripts\\python.exe\" -u"
+    },
+    "code-runner.runInTerminal": true,
+    "code-runner.fileDirectoryAsCwd": true
+  }
 
-   Then install into that environment:
-     python -m pip install --upgrade pip
-     python -m pip install numpy pandas matplotlib seaborn scipy scikit-learn ortools pgmpy python-chess
-     python -m pip check
+Reload the window (Ctrl+Shift+P > Developer: Reload Window).
 
-   Verify that the environment's interpreter is active:
-     python -c "import sys; print(sys.executable)"
-     python -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy, chess; print('VENV LIBRARIES READY')"
 
-E. WHICH COMMAND SHOULD YOU USE?
-   - For global installation: deactivate .venv first, then use "py -m pip".
-   - For project installation: activate .venv, then use "python -m pip".
-   - Do not use bare "pip install" because it may point to a different Python.
-   - If "py" is not recognized, use the intended interpreter's "python"
-     command and verify its path before installing.
+NEXT TIME
+---------
+Open the project, select .venv\Scripts\python.exe if needed, and run.
+No need to reinstall anything. To leave the venv: deactivate
+Always use "python -m pip", not bare "pip".
 
-These commands use the current default/selected Python version at the time
-you run them. The package may still have compatibility requirements for that
-Python release. If pip reports that no compatible distribution is available,
-check the package's supported Python versions rather than forcing installation.
 
-This section does not bypass Windows security blocks. If a DLL or executable
-is blocked by a Windows security policy, follow Section 12.
+==============================================================================
+ADDITION A. SAME SETUP USING YOUR CURRENT (DEFAULT) PYTHON VERSION
+==============================================================================
+Use this if you do not want to hard-code 3.11. Everything is the same as
+Steps 1-3, except "py -3.11" becomes "py".
 
-END OF CURRENT-PYTHON COMMANDS
-------------------------------
+A1. Check which Python you have
+      py --version
+      py -c "import sys; print(sys.executable)"
+
+A2. Create the venv from the default Python (from the project folder)
+      py -m venv .venv
+
+A3. Activate it
+      Command Prompt:  .venv\Scripts\activate.bat
+      PowerShell:      .\.venv\Scripts\Activate.ps1
+
+A4. Confirm the venv is active
+      python --version
+      python -c "import sys; print(sys.executable)"
+    Path must end in .venv\Scripts\python.exe
+
+A5. Install the libraries
+      python -m pip install --upgrade pip
+      python -m pip install numpy pandas matplotlib seaborn scipy scikit-learn ortools pgmpy python-chess
+
+A6. Run the verification commands below.
+
+Note: if pip says "no matching distribution found" for a package, your
+Python is too new for that package. Install Python 3.11 and use Steps 1-3.
+
+
+==============================================================================
+ADDITION B. COMMANDS TO VERIFY LIBRARY INSTALLATION
+==============================================================================
+Run these in the activated venv.
+
+B1. Confirm python and pip belong to the same venv
+      python -c "import sys; print(sys.executable)"
+      python -m pip --version
+
+B2. Check for broken or conflicting dependencies
+      python -m pip check
+
+B3. Test ALL libraries in one command
+      python -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy, chess; from mpl_toolkits.mplot3d import Axes3D; print('ALL LIBRARIES READY')"
+    Expected output: ALL LIBRARIES READY
+
+B4. Test pgmpy classes used in the lab snippets
+      python -c "from pgmpy.models import DiscreteBayesianNetwork; from pgmpy.factors.discrete import TabularCPD; from pgmpy.inference import VariableElimination; print('PGMPY READY')"
+
+B5. Print the version of every library
+      python -c "import numpy, pandas, matplotlib, seaborn, scipy, sklearn, ortools, pgmpy, chess; print('numpy', numpy.__version__); print('pandas', pandas.__version__); print('matplotlib', matplotlib.__version__); print('seaborn', seaborn.__version__); print('scipy', scipy.__version__); print('sklearn', sklearn.__version__); print('ortools', ortools.__version__); print('pgmpy', pgmpy.__version__); print('chess', chess.__version__)"
+
+B6. List installed packages (or check one)
+      python -m pip list
+      python -m pip show pandas
+
+B7. Find which library fails (if B3 errors)
+    Test each one separately; the one that errors is the problem:
+      python -c "import numpy"
+      python -c "import pandas"
+      python -c "import matplotlib"
+      python -c "import seaborn"
+      python -c "import scipy"
+      python -c "import sklearn"
+      python -c "import ortools"
+      python -c "import pgmpy"
+      python -c "import chess"
+
+    Name differences: sklearn = scikit-learn, chess = python-chess.
+    "ModuleNotFoundError"  -> python -m pip install PACKAGE_NAME
+    "DLL load failed ... Application Control policy" -> see Step 5.
+
+B8. Check Python is 64-bit
+      python -c "import struct; print(struct.calcsize('P') * 8)"
+    Expected output: 64
