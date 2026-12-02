@@ -192,3 +192,9 @@ prob_markov_task2
 
 ## 22. Machine Learning Lab Final Task
 ml_labfinal_task
+
+## 23. Adversarial Search Lab 08 Tasks (4 Added)
+adversial_task1
+adversial_task2
+adversial_task3
+adversial_task4
